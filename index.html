@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Numerical Techniques – B.Sc. III Study Notes</title>
+<style>
+  :root{--indigo:#4F46E5;--green:#059669;--amber:#D97706;--red:#DC2626;--violet:#7C3AED;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#F8FAFC;color:#1E293B;font-size:15px;}
+  a{color:inherit;}
+
+  /* HEADER */
+  .header{background:linear-gradient(135deg,#1E1B4B,#312E81);color:#fff;padding:36px 48px 28px;}
+  .header .badge{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:6px;}
+  .header h1{font-size:28px;font-weight:800;margin-bottom:4px;}
+  .header p{opacity:.8;font-size:14px;}
+
+  /* NAV */
+  nav{display:flex;flex-wrap:wrap;background:#fff;border-bottom:2px solid #E2E8F0;padding:0 32px;}
+  nav a{display:block;padding:14px 18px;text-decoration:none;font-size:13px;font-weight:600;color:#64748B;border-bottom:3px solid transparent;transition:.2s;}
+  nav a:hover,nav a.active{color:var(--c);border-bottom-color:var(--c);}
+
+  /* LAYOUT */
+  .container{max-width:960px;margin:0 auto;padding:32px 24px 80px;}
+
+  /* UNIT HERO */
+  .unit-hero{border-radius:14px;padding:22px 26px;margin-bottom:28px;border:1.5px solid transparent;}
+
+  /* SECTION CARD */
+  .card{background:#fff;border-radius:12px;border:1.5px solid #E2E8F0;margin-bottom:22px;overflow:hidden;box-shadow:0 1px 4px #0001;}
+  .card-head{padding:16px 20px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;}
+  .card-body{padding:6px 20px 20px;}
+
+  /* FORMULA BOX */
+  .formula{background:#0F172A;color:#7DD3FC;font-family:'Courier New',monospace;border-radius:8px;padding:14px 18px;margin:10px 0;font-size:14px;line-height:1.9;white-space:pre-wrap;}
+
+  /* STEP BOX */
+  .steps{counter-reset:step;}
+  .step{display:flex;gap:14px;margin-top:12px;align-items:flex-start;}
+  .step-num{min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+  .step-text{font-size:14px;color:#334155;line-height:1.7;padding-top:4px;}
+
+  /* SOLVED EXAMPLE */
+  .example{border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .example-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .example-body{font-size:14px;color:#334155;line-height:1.8;}
+  .example-body b{color:#1E293B;}
+
+  /* QUESTIONS */
+  .q-item{background:#fff;border-radius:10px;border:1.5px solid #E2E8F0;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;}
+  .q-num{min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+  .q-text{font-size:14px;color:#1E293B;line-height:1.6;white-space:pre-line;}
+  .badge-q{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+
+  /* FORMULA SHEET */
+  .fs-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+  .fs-table th{background:#0F172A;color:#94A3B8;padding:10px 14px;text-align:left;font-weight:600;}
+  .fs-table td{padding:10px 14px;border-bottom:1px solid #E2E8F0;vertical-align:top;}
+  .fs-table tr:last-child td{border:none;}
+  .fs-table tr:nth-child(even) td{background:#F8FAFC;}
+  code{background:#F1F5F9;padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:13px;}
+
+  /* REFERENCES */
+  .refs{background:#1E293B;color:#fff;padding:36px 48px;}
+  .refs h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:18px;}
+  .ref-item{display:flex;gap:14px;margin-bottom:14px;}
+  .ref-num{min-width:24px;height:24px;border-radius:50%;background:#334155;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#94A3B8;}
+  .ref-text{font-size:13px;color:#E2E8F0;line-height:1.6;}
+
+  /* PRINT */
+  @media print{
+    nav,#toc-btn{display:none!important;}
+    body{background:#fff;}
+    .unit-section{page-break-before:always;}
+    .card{box-shadow:none;border:1px solid #ccc;}
+    .formula{background:#f1f5f9;color:#1E293B;border:1px solid #cbd5e1;}
+  }
+
+  /* TABS */
+  .tab-bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .tab-btn{padding:8px 20px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:13px;transition:.2s;}
+
+  /* UTIL */
+  .mt8{margin-top:8px;} .mt12{margin-top:12px;} .mt16{margin-top:16px;}
+  .label{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:4px;}
+  h2.unit-title{font-size:20px;font-weight:800;}
+  h3.sec-title{font-size:15px;font-weight:700;margin-bottom:4px;}
+  p.muted{font-size:13px;color:#64748B;margin-top:2px;}
+
+  details summary{cursor:pointer;list-style:none;} details summary::-webkit-details-marker{display:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">B.Sc. III · VOCAMT03 / VOCAML03</div>
+  <h1>Numerical Techniques</h1>
+  <p>Complete Study Notes · Solved Examples · Formula Sheet · Practice Questions</p>
+  <p style="margin-top:10px;font-size:12px;opacity:.5;">References: Mathews &amp; Fink (2012) · Jain, Iyengar &amp; Jain (2007) · Fausett (2009)</p>
+</div>
+
+<nav id="main-nav">
+  <a href="#u1" class="active" style="--c:#4F46E5">Unit I</a>
+  <a href="#u2" style="--c:#059669">Unit II</a>
+  <a href="#u3" style="--c:#D97706">Unit III</a>
+  <a href="#u4" style="--c:#DC2626">Unit IV</a>
+  <a href="#u5" style="--c:#7C3AED">Unit V</a>
+  <a href="#formulas" style="--c:#0EA5E9">📋 Formula Sheet</a>
+  <a href="#refs" style="--c:#64748B">📚 References</a>
+  <a href="javascript:window.print()" style="margin-left:auto;--c:#334155;color:#334155;">🖨️ Print / PDF</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== UNIT I ===== -->
+<div class="unit-section" id="u1">
+  <div class="unit-hero" style="background:#EEF2FF;border-color:#C7D2FE;">
+    <div class="label" style="background:#4F46E5;color:#fff;">Unit I</div>
+    <h2 class="unit-title" style="color:#4F46E5;">Significant Digits, Errors &amp; Gauss Elimination</h2>
+    <p class="muted">Solution of Algebraic and Transcendental Equations</p>
+  </div>
+
+  <!-- NOTES -->
+  <div class="card">
+    <div class="card-head" style="color:#4F46E5;">📖 1.1 — Significant Digits &amp; Types of Errors</div>
+    <div class="card-body">
+      <p style="font-size:14px;color:#334155;line-height:1.7;"><b>Significant digits</b> are all digits that carry meaningful precision. Leading zeros are NOT significant; trailing zeros after a decimal ARE.</p>
+      <div class="formula">Absolute Error    = |True Value − Approximate Value|
+Relative Error    = Absolute Error / |True Value|
+Percentage Error  = Relative Error × 100%</div>
+      <div class="mt12">
+        <b style="font-size:14px;">Types of Errors:</b>
+        <div class="step mt8"><div class="step-num" style="background:#4F46E5;">1</div><div class="step-text"><b>Round-off Error:</b> Due to finite precision in representing numbers (e.g., π ≈ 3.14159).</div></div>
+        <div class="step"><div class="step-num" style="background:#4F46E5;">2</div><div class="step-text"><b>Truncation Error:</b> Due to cutting off an infinite process (e.g., Taylor series stopped after n terms).</div></div>
+        <div class="step"><div class="step-num" style="background:#4F46E5;">3</div><div class="step-text"><b>Inherent Error:</b> Error already present in input data (measurement errors).</div></div>
+        <div class="step"><div class="step-num" style="background:#4F46E5;">4</div><div class="step-text"><b>Propagated Error:</b> Error in input that propagates through calculations to affect output.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#4F46E5;">📖 1.2 — Gauss Elimination Method</div>
+    <div class="card-body">
+      <p style="font-size:14px;color:#334155;line-height:1.7;">Solves <b>Ax = b</b> by transforming the augmented matrix to upper triangular form, then back-substituting.</p>
+      <div class="steps">
+        <div class="step mt12"><div class="step-num" style="background:#4F46E5;">1</div><div class="step-text">Form the augmented matrix [A | b].</div></div>
+        <div class="step"><div class="step-num" style="background:#4F46E5;">2</div><div class="step-text"><b>Forward Elimination:</b> Eliminate variables below each pivot using row operations: Rᵢ → Rᵢ − (aᵢₖ/aₖₖ)·Rₖ</div></div>
+        <div class="step"><div class="step-num" style="background:#4F46E5;">3</div><div class="step-text"><b>Back Substitution:</b> Solve from last equation upward: xₙ = bₙ/aₙₙ, then substitute back.</div></div>
+      </div>
+      <div class="formula">Multiplier: mᵢₖ = aᵢₖ / aₖₖ
+Row operation: Rᵢ ← Rᵢ − mᵢₖ × Rₖ
+Back-sub: xᵢ = (bᵢ − Σⱼ₌ᵢ₊₁ⁿ aᵢⱼxⱼ) / aᵢᵢ</div>
+    </div>
+  </div>
+
+  <!-- SOLVED EXAMPLE -->
+  <div class="card">
+    <div class="card-head" style="color:#4F46E5;">✅ Solved Example — Gauss Elimination</div>
+    <div class="card-body">
+      <div class="example" style="background:#EEF2FF;">
+        <div class="example-title" style="color:#4F46E5;">🔢 Solve: 2x + y − z = 8 | −3x − y + 2z = −11 | −2x + y + 2z = −3</div>
+        <div class="example-body">
+          <b>Step 1 — Augmented Matrix:</b><br/>
+          <code>[ 2  1 -1 | 8 ]</code><br/>
+          <code>[-3 -1  2 |-11]</code><br/>
+          <code>[-2  1  2 |-3 ]</code><br/><br/>
+          <b>Step 2 — Eliminate column 1:</b><br/>
+          R2 ← R2 − (−3/2)·R1 = R2 + 1.5·R1 → <code>[0, 0.5, 0.5 | 1]</code><br/>
+          R3 ← R3 − (−2/2)·R1 = R3 + R1 → <code>[0, 2, 1 | 5]</code><br/><br/>
+          <b>Step 3 — Eliminate column 2 from R3:</b><br/>
+          R3 ← R3 − (2/0.5)·R2 = R3 − 4·R2 → <code>[0, 0, -1 | 1]</code><br/><br/>
+          <b>Step 4 — Back Substitution:</b><br/>
+          From R3: −z = 1 → <b>z = −1</b><br/>
+          From R2: 0.5y + 0.5(−1) = 1 → 0.5y = 1.5 → <b>y = 3</b><br/>
+          From R1: 2x + 3 − (−1) = 8 → 2x = 4 → <b>x = 2</b><br/><br/>
+          <b>✅ Solution: x = 2, y = 3, z = −1</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="card">
+    <div class="card-head" style="color:#4F46E5;">❓ Practice Questions — Unit I</div>
+    <div class="card-body">
+      <div class="q-item"><div class="q-num" style="background:#EEF2FF;color:#4F46E5;">1</div><div><div class="q-text">Round 7.3648 to 3 significant figures. Find the absolute and percentage error.</div><span class="badge-q" style="background:#D1FAE5;color:#059669;">Short</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#EEF2FF;color:#4F46E5;">2</div><div><div class="q-text">What are truncation and round-off errors? How do they differ?</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#EEF2FF;color:#4F46E5;">3</div><div><div class="q-text">Solve using Gauss Elimination:\nx + y + z = 9\n2x + 3y + z = 16\nx + 2y + 3z = 17</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#EEF2FF;color:#4F46E5;">4</div><div><div class="q-text">Explain partial pivoting. Why is it preferred over naive Gauss Elimination?</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#EEF2FF;color:#4F46E5;">5</div><div><div class="q-text">[Hard] Solve using Gauss Elimination with partial pivoting:\n3x₁ − 0.1x₂ − 0.2x₃ = 7.85\n0.1x₁ + 7x₂ − 0.3x₃ = −19.3\n0.3x₁ − 0.2x₂ + 10x₃ = 71.4</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UNIT II ===== -->
+<div class="unit-section" id="u2">
+  <div class="unit-hero" style="background:#ECFDF5;border-color:#A7F3D0;">
+    <div class="label" style="background:#059669;color:#fff;">Unit II</div>
+    <h2 class="unit-title" style="color:#059669;">Bisection &amp; Newton-Raphson Methods</h2>
+    <p class="muted">Finding Roots of Algebraic and Transcendental Equations</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#059669;">📖 2.1 — Bisection Method</div>
+    <div class="card-body">
+      <p style="font-size:14px;color:#334155;line-height:1.7;"><b>Principle:</b> If f(a)·f(b) &lt; 0, by IVT a root exists in [a, b]. We repeatedly halve the interval.</p>
+      <div class="formula">Midpoint:  c = (a + b) / 2
+If f(a)·f(c) &lt; 0 → root in [a, c], set b = c
+Else                → root in [c, b], set a = c
+
+Error bound after n iterations: |error| ≤ (b − a) / 2ⁿ</div>
+      <p style="font-size:13px;color:#64748B;margin-top:10px;"><b>Convergence:</b> Linear. Guaranteed but slow. Does NOT require derivative.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#059669;">📖 2.2 — Newton-Raphson Method</div>
+    <div class="card-body">
+      <div class="formula">Iteration Formula:  xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)
+
+Stop when: |xₙ₊₁ − xₙ| &lt; ε   or   |f(xₙ)| &lt; ε</div>
+      <p style="font-size:14px;color:#334155;line-height:1.7;margin-top:10px;"><b>Convergence:</b> Quadratic — number of correct digits roughly doubles each iteration. Requires f′(x) ≠ 0.</p>
+      <p style="font-size:14px;color:#334155;line-height:1.7;margin-top:6px;"><b>Geometric Meaning:</b> Draw the tangent at (xₙ, f(xₙ)); where it crosses the x-axis is xₙ₊₁.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#059669;">✅ Solved Example — Bisection Method</div>
+    <div class="card-body">
+      <div class="example" style="background:#ECFDF5;">
+        <div class="example-title" style="color:#059669;">🔢 Find root of f(x) = x³ − x − 1 = 0 in [1, 2] (4 iterations)</div>
+        <div class="example-body">
+          f(1) = −1 &lt; 0, f(2) = 5 &gt; 0 → root in [1, 2]<br/><br/>
+          <b>Iter 1:</b> c = 1.5, f(1.5) = 0.875 &gt; 0 → new interval [1, 1.5]<br/>
+          <b>Iter 2:</b> c = 1.25, f(1.25) = −0.297 &lt; 0 → new interval [1.25, 1.5]<br/>
+          <b>Iter 3:</b> c = 1.375, f(1.375) = 0.225 &gt; 0 → new interval [1.25, 1.375]<br/>
+          <b>Iter 4:</b> c = 1.3125, f(1.3125) = −0.051 &lt; 0 → new interval [1.3125, 1.375]<br/><br/>
+          <b>✅ Approximate root ≈ 1.3125</b> (Exact: 1.3247…)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#059669;">✅ Solved Example — Newton-Raphson</div>
+    <div class="card-body">
+      <div class="example" style="background:#ECFDF5;">
+        <div class="example-title" style="color:#059669;">🔢 Find √2 using f(x) = x² − 2, x₀ = 1</div>
+        <div class="example-body">
+          f(x) = x² − 2, f′(x) = 2x<br/>
+          Formula: xₙ₊₁ = xₙ − (xₙ² − 2)/(2xₙ) = (xₙ + 2/xₙ)/2<br/><br/>
+          <b>x₀ = 1.0000</b><br/>
+          <b>x₁</b> = (1 + 2/1)/2 = <b>1.5000</b><br/>
+          <b>x₂</b> = (1.5 + 2/1.5)/2 = <b>1.41667</b><br/>
+          <b>x₃</b> = (1.41667 + 2/1.41667)/2 = <b>1.41422</b><br/><br/>
+          <b>✅ √2 ≈ 1.41422</b> (Exact: 1.41421356…) — converged in 3 steps!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#059669;">❓ Practice Questions — Unit II</div>
+    <div class="card-body">
+      <div class="q-item"><div class="q-num" style="background:#ECFDF5;color:#059669;">1</div><div><div class="q-text">Find the root of x³ − 4x − 9 = 0 using Bisection method in [2, 3], 5 iterations.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#ECFDF5;color:#059669;">2</div><div><div class="q-text">Apply Newton-Raphson to find root of cos(x) − x·eˣ = 0, x₀ = 0. Do 3 iterations.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#ECFDF5;color:#059669;">3</div><div><div class="q-text">How many iterations of Bisection method are needed to achieve accuracy of 10⁻⁴ on [1, 2]?</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#ECFDF5;color:#059669;">4</div><div><div class="q-text">State the order of convergence for Bisection and Newton-Raphson methods. Which is faster?</div><span class="badge-q" style="background:#D1FAE5;color:#059669;">Short</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#ECFDF5;color:#059669;">5</div><div><div class="q-text">[Hard] Show that Newton-Raphson has quadratic convergence by analyzing the error formula eₙ₊₁ ≈ f″(ξ)/(2f′(xₙ)) · eₙ²</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UNIT III ===== -->
+<div class="unit-section" id="u3">
+  <div class="unit-hero" style="background:#FFFBEB;border-color:#FDE68A;">
+    <div class="label" style="background:#D97706;color:#fff;">Unit III</div>
+    <h2 class="unit-title" style="color:#D97706;">Interpolation</h2>
+    <p class="muted">Finite Differences · Lagrange's Formula · Newton's Formulas</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#D97706;">📖 3.1 — Finite Difference Operators</div>
+    <div class="card-body">
+      <div class="formula">Forward Difference:   Δf(x) = f(x+h) − f(x)
+Backward Difference:  ∇f(x) = f(x) − f(x−h)
+Shift Operator:       Ef(x) = f(x+h)
+Relation:             Δ = E − 1,  ∇ = 1 − E⁻¹
+
+Higher orders: Δ²f(x) = Δ[Δf(x)] = f(x+2h) − 2f(x+h) + f(x)
+               Δ³f(x) = f(x+3h) − 3f(x+2h) + 3f(x+h) − f(x)</div>
+      <p style="font-size:14px;color:#334155;margin-top:10px;line-height:1.7;"><b>Key property:</b> If f(x) is a polynomial of degree n, then Δⁿf = constant and Δⁿ⁺¹f = 0.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#D97706;">📖 3.2 — Lagrange's Interpolation</div>
+    <div class="card-body">
+      <div class="formula">P(x) = Σᵢ₌₀ⁿ yᵢ · Lᵢ(x)
+
+where  Lᵢ(x) = Π_{j≠i} (x − xⱼ) / (xᵢ − xⱼ)
+
+For 2 points (linear):  P(x) = y₀(x−x₁)/(x₀−x₁) + y₁(x−x₀)/(x₁−x₀)</div>
+      <p style="font-size:14px;color:#334155;margin-top:10px;"><b>Use for:</b> Unequally spaced data points. Error = f[x₀,…,xₙ,x]·Π(x−xᵢ).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#D97706;">📖 3.3 — Newton's Forward &amp; Backward Interpolation</div>
+    <div class="card-body">
+      <div class="formula">Forward (use near START of table):
+f(x) = f(x₀) + pΔf₀ + p(p−1)/2!·Δ²f₀ + p(p−1)(p−2)/3!·Δ³f₀ + ...
+where p = (x − x₀)/h
+
+Backward (use near END of table):
+f(x) = f(xₙ) + p∇f_n + p(p+1)/2!·∇²f_n + ...
+where p = (x − xₙ)/h</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#D97706;">✅ Solved Example — Newton's Forward Interpolation</div>
+    <div class="card-body">
+      <div class="example" style="background:#FFFBEB;">
+        <div class="example-title" style="color:#D97706;">🔢 Given data: estimate f(1.5)</div>
+        <div class="example-body">
+          x: 1, 2, 3, 4 | f(x): 1, 8, 27, 64<br/><br/>
+          <b>Difference Table:</b><br/>
+          Δf: 7, 19, 37 | Δ²f: 12, 18 | Δ³f: 6<br/><br/>
+          x₀ = 1, h = 1, p = (1.5 − 1)/1 = 0.5<br/><br/>
+          f(1.5) ≈ 1 + 0.5(7) + (0.5)(−0.5)/2·(12) + (0.5)(−0.5)(−1.5)/6·(6)<br/>
+          = 1 + 3.5 − 1.5 + 0.375<br/>
+          = <b>3.375</b> &nbsp; (Exact: 1.5³ = 3.375 ✅)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#D97706;">❓ Practice Questions — Unit III</div>
+    <div class="card-body">
+      <div class="q-item"><div class="q-num" style="background:#FFFBEB;color:#D97706;">1</div><div><div class="q-text">Construct the forward difference table for x = 0,1,2,3,4 and y = 1,4,9,16,25. Verify Δ³y = 0.</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FFFBEB;color:#D97706;">2</div><div><div class="q-text">Using Lagrange's formula, find f(3) given:\nf(1)=2, f(2)=4, f(4)=16, f(5)=25</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FFFBEB;color:#D97706;">3</div><div><div class="q-text">Population data (in thousands):\n1941→20, 1951→24, 1961→29, 1971→36, 1981→46\nEstimate population in 1965 using Newton's forward formula.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FFFBEB;color:#D97706;">4</div><div><div class="q-text">[Hard] Show that the nth order forward difference of a polynomial of degree n is a constant.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UNIT IV ===== -->
+<div class="unit-section" id="u4">
+  <div class="unit-hero" style="background:#FEF2F2;border-color:#FECACA;">
+    <div class="label" style="background:#DC2626;color:#fff;">Unit IV</div>
+    <h2 class="unit-title" style="color:#DC2626;">Numerical Integration</h2>
+    <p class="muted">Trapezoidal Rule · Simpson's One-Third Rule</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#DC2626;">📖 4.1 — Trapezoidal Rule</div>
+    <div class="card-body">
+      <div class="formula">∫ₐᵇ f(x)dx ≈ h/2 · [y₀ + 2y₁ + 2y₂ + ... + 2yₙ₋₁ + yₙ]
+
+where h = (b−a)/n,  yᵢ = f(a + i·h)
+
+Error: E_T = −(b−a)³/(12n²) · f″(ξ)  ≈ O(h²)</div>
+      <p style="font-size:14px;color:#334155;margin-top:10px;">Coefficient pattern: <b>1, 2, 2, 2, …, 2, 1</b></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#DC2626;">📖 4.2 — Simpson's One-Third Rule</div>
+    <div class="card-body">
+      <div class="formula">∫ₐᵇ f(x)dx ≈ h/3 · [y₀ + 4y₁ + 2y₂ + 4y₃ + ... + 4yₙ₋₁ + yₙ]
+
+where h = (b−a)/n,  n must be EVEN
+
+Error: E_S = −(b−a)⁵/(180n⁴) · f⁽⁴⁾(ξ)  ≈ O(h⁴)</div>
+      <p style="font-size:14px;color:#334155;margin-top:10px;">Coefficient pattern: <b>1, 4, 2, 4, 2, 4, …, 4, 1</b></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#DC2626;">✅ Solved Example — Simpson's 1/3 Rule</div>
+    <div class="card-body">
+      <div class="example" style="background:#FEF2F2;">
+        <div class="example-title" style="color:#DC2626;">🔢 Evaluate ∫₀¹ eˣ dx using Simpson's 1/3 rule, n = 4</div>
+        <div class="example-body">
+          h = (1−0)/4 = 0.25<br/>
+          x₀=0, x₁=0.25, x₂=0.5, x₃=0.75, x₄=1<br/>
+          y₀=1, y₁=1.2840, y₂=1.6487, y₃=2.1170, y₄=2.7183<br/><br/>
+          I ≈ (0.25/3)[y₀ + 4y₁ + 2y₂ + 4y₃ + y₄]<br/>
+          = (0.25/3)[1 + 4(1.2840) + 2(1.6487) + 4(2.1170) + 2.7183]<br/>
+          = (0.25/3)[1 + 5.136 + 3.2974 + 8.468 + 2.7183]<br/>
+          = (0.25/3)[20.6197]<br/>
+          = <b>1.71831</b><br/><br/>
+          Exact value = e − 1 = 1.71828… <b>✅ Error ≈ 0.003%</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#DC2626;">❓ Practice Questions — Unit IV</div>
+    <div class="card-body">
+      <div class="q-item"><div class="q-num" style="background:#FEF2F2;color:#DC2626;">1</div><div><div class="q-text">Evaluate ∫₀¹ dx/(1+x) using Trapezoidal rule, n=4. Compare with ln(2).</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FEF2F2;color:#DC2626;">2</div><div><div class="q-text">Evaluate ∫₀^π sin(x) dx using Simpson's 1/3 rule with n=6. Exact value = 2.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FEF2F2;color:#DC2626;">3</div><div><div class="q-text">Why is Simpson's 1/3 rule more accurate than the Trapezoidal rule? Compare error orders.</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#FEF2F2;color:#DC2626;">4</div><div><div class="q-text">[Hard] Determine the value of n required for the Trapezoidal rule to achieve accuracy 10⁻⁴ for ∫₁² (1/x)dx.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UNIT V ===== -->
+<div class="unit-section" id="u5">
+  <div class="unit-hero" style="background:#F5F3FF;border-color:#DDD6FE;">
+    <div class="label" style="background:#7C3AED;color:#fff;">Unit V</div>
+    <h2 class="unit-title" style="color:#7C3AED;">Differential Equations</h2>
+    <p class="muted">Picard's · Euler's · Heat Equation · Wave Equation</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#7C3AED;">📖 5.1 — Picard's Method</div>
+    <div class="card-body">
+      <p style="font-size:14px;color:#334155;line-height:1.7;">Solves IVP: dy/dx = f(x,y), y(x₀) = y₀ by successive integration.</p>
+      <div class="formula">yₙ₊₁(x) = y₀ + ∫_{x₀}^{x} f(t, yₙ(t)) dt
+
+Start: y₀(x) = y₀  (constant zeroth approximation)
+Then:  y₁(x), y₂(x), y₃(x), ... converge to exact solution.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#7C3AED;">📖 5.2 — Euler's Method</div>
+    <div class="card-body">
+      <div class="formula">yₙ₊₁ = yₙ + h · f(xₙ, yₙ)
+xₙ₊₁ = xₙ + h
+
+Local truncation error: O(h²)
+Global error: O(h)  →  smaller h = more accurate (but more steps)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#7C3AED;">📖 5.3 — Heat &amp; Wave Equations (FDM)</div>
+    <div class="card-body">
+      <div class="formula">1D HEAT EQUATION:  ∂u/∂t = c² ∂²u/∂x²
+
+Explicit scheme:
+uᵢʲ⁺¹ = r·uᵢ₋₁ʲ + (1−2r)·uᵢʲ + r·uᵢ₊₁ʲ
+where r = c²·k/h²  (k = time step, h = space step)
+Stability: r ≤ 0.5
+
+─────────────────────────────────────────────
+1D WAVE EQUATION:  ∂²u/∂t² = c² ∂²u/∂x²
+
+Explicit scheme:
+uᵢʲ⁺¹ = 2(1−r²)uᵢʲ + r²(uᵢ₋₁ʲ + uᵢ₊₁ʲ) − uᵢʲ⁻¹
+where r = c·k/h
+Stability (CFL): r ≤ 1</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#7C3AED;">✅ Solved Example — Euler's Method</div>
+    <div class="card-body">
+      <div class="example" style="background:#F5F3FF;">
+        <div class="example-title" style="color:#7C3AED;">🔢 Solve dy/dx = x + y, y(0) = 1, h = 0.1. Find y(0.3).</div>
+        <div class="example-body">
+          f(x,y) = x + y<br/><br/>
+          <b>Step 0:</b> x₀=0, y₀=1<br/>
+          <b>Step 1:</b> y₁ = y₀ + h·f(0,1) = 1 + 0.1·(0+1) = <b>1.1</b>, x₁=0.1<br/>
+          <b>Step 2:</b> y₂ = y₁ + h·f(0.1,1.1) = 1.1 + 0.1·(1.2) = <b>1.22</b>, x₂=0.2<br/>
+          <b>Step 3:</b> y₃ = y₂ + h·f(0.2,1.22) = 1.22 + 0.1·(1.42) = <b>1.362</b>, x₃=0.3<br/><br/>
+          <b>✅ y(0.3) ≈ 1.362</b> &nbsp; (Exact: y = 2eˣ − x − 1 → y(0.3) ≈ 1.3997)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="color:#7C3AED;">❓ Practice Questions — Unit V</div>
+    <div class="card-body">
+      <div class="q-item"><div class="q-num" style="background:#F5F3FF;color:#7C3AED;">1</div><div><div class="q-text">Using Picard's method, solve dy/dx = x + y², y(0) = 0. Find y up to 2nd approximation.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#F5F3FF;color:#7C3AED;">2</div><div><div class="q-text">Using Euler's method, solve dy/dx = x² − y, y(0) = 1 for x = 0 to 0.4, h = 0.1.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Long</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#F5F3FF;color:#7C3AED;">3</div><div><div class="q-text">Write the explicit FDM scheme for the 1D Heat equation. Derive the stability condition r ≤ 0.5.</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#F5F3FF;color:#7C3AED;">4</div><div><div class="q-text">[Hard] For the heat equation uₜ = uₓₓ with u(0,t)=u(1,t)=0, u(x,0)=sin(πx), apply FDM with h=0.25, k=0.03125 for 2 time steps.</div><span class="badge-q" style="background:#FEE2E2;color:#DC2626;">Hard</span></div></div>
+      <div class="q-item"><div class="q-num" style="background:#F5F3FF;color:#7C3AED;">5</div><div><div class="q-text">What is the CFL condition? Why does violating it cause instability in the wave equation?</div><span class="badge-q" style="background:#FEF3C7;color:#D97706;">Medium</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FORMULA SHEET ===== -->
+<div id="formulas" style="margin-top:40px;">
+  <div class="unit-hero" style="background:#F0F9FF;border-color:#BAE6FD;">
+    <div class="label" style="background:#0EA5E9;color:#fff;">Quick Reference</div>
+    <h2 class="unit-title" style="color:#0369A1;">📋 Master Formula Sheet</h2>
+    <p class="muted">All key formulas across all units — ideal for last-minute revision</p>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="padding-top:16px;">
+      <table class="fs-table">
+        <tr><th>Topic</th><th>Formula / Key Fact</th></tr>
+        <tr><td><b>Absolute Error</b></td><td><code>|True − Approx|</code></td></tr>
+        <tr><td><b>Relative Error</b></td><td><code>Abs. Error / |True Value|</code></td></tr>
+        <tr><td><b>Gauss Elimination multiplier</b></td><td><code>mᵢₖ = aᵢₖ / aₖₖ</code></td></tr>
+        <tr><td><b>Bisection midpoint</b></td><td><code>c = (a + b) / 2</code></td></tr>
+        <tr><td><b>Bisection error bound</b></td><td><code>|err| ≤ (b−a)/2ⁿ</code></td></tr>
+        <tr><td><b>Newton-Raphson</b></td><td><code>xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)</code></td></tr>
+        <tr><td><b>Forward Difference</b></td><td><code>Δf(x) = f(x+h) − f(x)</code></td></tr>
+        <tr><td><b>Backward Difference</b></td><td><code>∇f(x) = f(x) − f(x−h)</code></td></tr>
+        <tr><td><b>Lagrange Lᵢ(x)</b></td><td><code>Π_{j≠i}(x−xⱼ)/(xᵢ−xⱼ)</code></td></tr>
+        <tr><td><b>Newton Forward (p)</b></td><td><code>p = (x − x₀)/h</code></td></tr>
+        <tr><td><b>Newton Backward (p)</b></td><td><code>p = (x − xₙ)/h</code></td></tr>
+        <tr><td><b>Trapezoidal Rule</b></td><td><code>h/2·[y₀ + 2(y₁+…+yₙ₋₁) + yₙ]</code>, error O(h²)</td></tr>
+        <tr><td><b>Simpson's 1/3 Rule</b></td><td><code>h/3·[y₀+4y₁+2y₂+4y₃+…+yₙ]</code>, n even, error O(h⁴)</td></tr>
+        <tr><td><b>Picard's Method</b></td><td><code>yₙ₊₁(x) = y₀ + ∫f(t,yₙ)dt</code></td></tr>
+        <tr><td><b>Euler's Method</b></td><td><code>yₙ₊₁ = yₙ + h·f(xₙ,yₙ)</code></td></tr>
+        <tr><td><b>Heat Eq. FDM (r)</b></td><td><code>r = c²k/h², stability: r ≤ 0.5</code></td></tr>
+        <tr><td><b>Wave Eq. FDM (r)</b></td><td><code>r = ck/h, stability (CFL): r ≤ 1</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- REFERENCES -->
+<div class="refs" id="refs">
+  <h3>📚 References</h3>
+  <div class="ref-item">
+    <div class="ref-num">1</div>
+    <div class="ref-text"><b>John H. Mathews &amp; Kurtis D. Fink</b> — <i>Numerical Methods using Matlab</i>, 4th Ed., PHI Learning Private Limited, 2012.</div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">2</div>
+    <div class="ref-text"><b>M.K. Jain, S.R.K. Iyengar &amp; R.K. Jain</b> — <i>Numerical Methods for Scientific and Engineering Computation</i>, 6th Ed., New Age International Publisher, India, 2007.</div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">3</div>
+    <div class="ref-text"><b>Fausett, Laurence V.</b> — <i>Applied Numerical Analysis Using Matlab</i>, Pearson India, 2009.</div>
+  </div>
+  <p style="margin-top:24px;font-size:12px;opacity:.4;">B.Sc. III · VOCAMT03 / VOCAML03 · Numerical Techniques</p>
+</div>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('.unit-section, #formulas');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if(a.getAttribute('href') === '#'+cur) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
